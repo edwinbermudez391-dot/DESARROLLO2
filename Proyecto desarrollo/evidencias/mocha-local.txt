@@ -1,0 +1,20 @@
+
+> catalogo-dora@1.0.0 test
+> mocha
+
+
+
+  Validación de productos
+    √ acepta decimales de dos posiciones y precios en cero
+    √ rechaza nombres vacíos, precios inválidos y stock negativo
+
+  Catálogo con MySQL
+    √ crea, consulta, modifica y elimina un producto persistido (74ms)
+    √ devuelve 400 ante un ID o producto inválido
+
+  Métricas DORA
+    √ calcula las cuatro métricas y cuenta una sola vez los despliegues con varios incidentes
+    √ representa las métricas sin muestra como null
+
+
+  6 passing (145ms)

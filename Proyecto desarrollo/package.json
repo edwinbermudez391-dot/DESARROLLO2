@@ -1,0 +1,23 @@
+{
+  "name": "catalogo-dora",
+  "version": "1.0.0",
+  "description": "Catálogo Node.js y MySQL con métricas DORA",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "mocha",
+    "dora": "node scripts/dora.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6"
+  },
+  "devDependencies": {
+    "mocha": "^11.8.0"
+  }
+}

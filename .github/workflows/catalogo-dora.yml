@@ -1,0 +1,87 @@
+name: Catálogo Node.js y métricas DORA
+on:
+  push:
+    paths:
+      - 'Proyecto desarrollo/**'
+      - '.github/workflows/catalogo-dora.yml'
+  pull_request:
+    paths:
+      - 'Proyecto desarrollo/**'
+      - '.github/workflows/catalogo-dora.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 8 * * *'
+  deployment_status:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: 'Proyecto desarrollo'
+
+jobs:
+  catalogo:
+    if: github.event_name != 'schedule' && github.event_name != 'deployment_status'
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: test-root
+          MYSQL_DATABASE: catalogo_dora
+          MYSQL_USER: catalogo
+          MYSQL_PASSWORD: test-catalogo
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping -h localhost --silent" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      CATALOG_INTEGRATION: '1'
+      DB_PASSWORD: test-catalogo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Ejecutar Mocha y guardar evidencia
+        run: |
+          mkdir -p reports
+          npm test 2>&1 | tee reports/mocha.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalogo-pruebas
+          path: 'Proyecto desarrollo/reports/mocha.txt'
+
+  informe:
+    if: >-
+      (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch) ||
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'schedule' ||
+      (github.event_name == 'deployment_status' &&
+       github.event.deployment.environment == 'catalogo-production' &&
+       github.event.deployment_status.state == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Consultar GitHub y generar informe
+        run: npm run dora
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalogo-informe-dora
+          path: 'Proyecto desarrollo/reports/dora.*'
+          if-no-files-found: error
