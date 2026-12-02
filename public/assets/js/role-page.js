@@ -5,7 +5,7 @@ import { requireViewRole, logout } from './auth.js';
 export function mountRolePage(roleId, initialize) {
   const main = document.querySelector('main');
   const status = document.createElement('div');
-  status.className = 'max-w-7xl mx-auto px-4 py-4 text-sm text-slate-600';
+  status.className = 'app-shell app-status';
   status.setAttribute('role', 'status');
   main.before(status);
   let initialized = false;
@@ -23,10 +23,16 @@ export function mountRolePage(roleId, initialize) {
       const user = await requireViewRole(roleId);
       if (!user) return;
       document.getElementById('userName').textContent = [user.nombres, user.apellidos].filter(Boolean).join(' ') || user.username;
-      document.getElementById('userRole').textContent = user.nombre_rol;
+      const date = document.getElementById('fechaHoy');
+      if (date) {
+        date.textContent = new Intl.DateTimeFormat('es-CO', {
+          dateStyle: 'long',
+          timeZone: 'America/Bogota',
+        }).format(new Date());
+      }
       main.hidden = false;
       if (!initialized) {
-        await initialize(user);
+        await initialize?.(user);
         await initOperations(roleId);
         initialized = true;
       }

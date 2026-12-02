@@ -73,6 +73,36 @@ export function escapeHtml(text) {
   return div.innerHTML;
 }
 
+// Mantiene los encabezados de tabla y muestra su etiqueta junto a cada valor en móvil.
+export function labelRecordTable(table) {
+  const headings = Array.from(table.tHead.rows[0].cells);
+  table.setAttribute('role', 'table');
+  table.tHead.setAttribute('role', 'rowgroup');
+  table.tHead.rows[0].setAttribute('role', 'row');
+  headings.forEach(heading => heading.setAttribute('role', 'columnheader'));
+
+  for (const body of table.tBodies) {
+    body.setAttribute('role', 'rowgroup');
+    for (const row of body.rows) {
+      row.setAttribute('role', 'row');
+      Array.from(row.cells).forEach((cell, index) => {
+        cell.setAttribute('role', 'cell');
+        if (cell.colSpan > 1 || cell.querySelector('.record-label')) return;
+
+        const label = document.createElement('span');
+        label.className = 'record-label';
+        label.setAttribute('aria-hidden', 'true');
+        label.textContent = headings[index].textContent;
+
+        const value = document.createElement('div');
+        value.className = 'record-value';
+        value.append(...cell.childNodes);
+        cell.append(label, value);
+      });
+    }
+  }
+}
+
 /**
  * Formatea una fecha ISO / datetime de MySQL a formato legible es-CO.
  */

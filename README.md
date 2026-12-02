@@ -4,6 +4,16 @@ Aplicación PHP/MySQL para radicar solicitudes, georreferenciarlas y organizar h
 
 ## Ejecución con XAMPP
 
+Con Node.js, XAMPP y la base local `encuestas_cali_local` configurados, ejecuta
+`npm run dev` y abre [Encuestas Cali](http://127.0.0.1:18080/index.php?route=login).
+
+Para usarlo desde un teléfono en la misma red Wi-Fi privada, detén el servidor
+local y ejecuta `npm run dev -- --lan`. Abre en el teléfono la dirección Wi-Fi
+que imprime la terminal. El mapa permite seleccionar el punto manualmente
+por HTTP. La ubicación GPS del dispositivo requiere HTTPS.
+
+Para preparar o actualizar una instalación existente de XAMPP:
+
 ```powershell
 python scripts/configure_docker.py
 php scripts/migrate_entrega2.php

@@ -4,25 +4,13 @@
  */
 
 import { getTodayRequests, getComunas } from './api.js';
-import { showToast, formatDateTime, createBadge, escapeHtml } from './ui.js';
+import { showToast, formatDateTime, labelRecordTable, escapeHtml } from './ui.js';
 
-export function initEnrutador({ user }) {
-  const nameEl = document.getElementById('userName');
-  const roleEl = document.getElementById('userRole');
-  if (nameEl) nameEl.textContent = `${user.nombres} ${user.apellidos}`;
-  if (roleEl) {
-    roleEl.textContent = user.nombre_rol;
-    roleEl.className =
-      'bg-indigo-100 text-indigo-700 text-[10px] px-2 py-0.5 rounded-full uppercase font-bold';
-  }
-
-  window.app = { logout: () => import('./auth.js').then(({ logout }) => logout()) };
-
-  document.getElementById('fechaHoy').textContent = new Date().toLocaleDateString('es-CO');
-
+export function initEnrutador() {
   let todasSolicitudes = [];
 
   const tbody = document.getElementById('tableBody');
+  const records = document.getElementById('ledgerRecords');
   const emptyState = document.getElementById('emptyState');
   const totalBadge = document.getElementById('totalBadge');
 
@@ -55,6 +43,7 @@ export function initEnrutador({ user }) {
   // ---------- Render tabla ----------
   function renderTable(rows) {
     tbody.innerHTML = '';
+    records.hidden = !rows?.length;
 
     if (!rows || rows.length === 0) {
       emptyState.classList.remove('hidden');
@@ -78,7 +67,7 @@ export function initEnrutador({ user }) {
         <td class="px-6 py-4 text-sm font-medium text-slate-700">${i + 1}</td>
         <td class="px-6 py-4 text-sm text-slate-900 font-mono">${s.numero_solicitud}</td>
         <td class="px-6 py-4 text-sm text-slate-800">${s.nombres} ${s.apellidos}</td>
-        <td class="px-6 py-4 text-sm text-slate-600 hidden md:table-cell">${s.telefono}</td>
+        <td class="px-6 py-4 text-sm text-slate-600">${s.telefono}</td>
         <td class="px-6 py-4 text-sm text-slate-700">
           <div class="font-medium">${s.barrio}</div>
           <div class="text-xs text-slate-500">${s.comuna.codigo} - ${s.comuna.nombre}</div>
@@ -102,6 +91,7 @@ export function initEnrutador({ user }) {
       `;
       tbody.appendChild(tr);
     });
+    labelRecordTable(records.querySelector('table'));
   }
 
   // ---------- Cargar datos ----------

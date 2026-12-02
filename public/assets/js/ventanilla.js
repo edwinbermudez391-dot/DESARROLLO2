@@ -2,9 +2,7 @@ import { saveRequest, getTerritory } from './api.js';
 import { showToast } from './ui.js';
 import { CONFIG } from './config.js';
 
-export async function initVentanilla({ user }) {
-  document.getElementById('userName').textContent = `${user.nombres} ${user.apellidos}`;
-  document.getElementById('userRole').textContent = user.nombre_rol;
+export async function initVentanilla() {
   const [territory, response] = await Promise.all([
     getTerritory(), fetch('index.php?route=api/operacion/catalogos', { credentials: 'same-origin' }),
   ]);
@@ -50,6 +48,9 @@ export async function initVentanilla({ user }) {
     showToast('Punto seleccionado', 'Comprueba que corresponde al domicilio del ciudadano.', 'info');
   };
   document.getElementById('useGeolocation').onclick = () => {
+    if (!window.isSecureContext) {
+      return showToast('Ubicación del dispositivo', 'El GPS requiere una conexión HTTPS. Selecciona el domicilio en el mapa.', 'info');
+    }
     if (!navigator.geolocation) return showToast('Ubicación', 'Este navegador no soporta geolocalización.', 'error');
     navigator.geolocation.getCurrentPosition(
       position => { useCoordinates(position.coords.latitude, position.coords.longitude); map.setZoom(16); },

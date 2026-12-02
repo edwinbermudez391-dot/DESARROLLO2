@@ -1,4 +1,446 @@
-/* Estilos personalizados — Frontend Encuestas Cali */
+:root {
+    --app-font: Inter, "Segoe UI", system-ui, sans-serif;
+    --ink: #231b35;
+    --muted: #5f586d;
+    --canvas: #f7f6fa;
+    --surface: #fff;
+    --line: #e7e2ee;
+    --input-border: #cfc6dc;
+    --accent: #5935a5;
+    --accent-dark: #462582;
+    --accent-soft: #f0eafa;
+    --panel-shadow: 0 2px 4px #27174608;
+}
+
+body {
+    color: var(--ink);
+    font-family: var(--app-font);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    color: var(--ink);
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -.045em;
+    white-space: nowrap;
+}
+
+.brand-mark {
+    display: grid;
+    flex: 0 0 2.35rem;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    border-radius: .75rem;
+    background: var(--accent);
+}
+
+.brand-mark::before,
+.brand-mark::after {
+    content: "";
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+}
+
+.brand-mark::before {
+    width: .96rem;
+    height: .96rem;
+    border: 1.75px solid #fff;
+    border-radius: 55% 55% 55% 0;
+    transform: translateY(-.1rem) rotate(-45deg);
+}
+
+.brand-mark::after {
+    width: .27rem;
+    height: .27rem;
+    border-radius: 50%;
+    background: #d7f58b;
+    transform: translateY(-.1rem);
+}
+
+.app-button {
+    display: inline-flex;
+    min-height: 2.625rem;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .55rem .9rem;
+    border: 1px solid var(--input-border);
+    border-radius: .625rem;
+    background: var(--surface);
+    color: var(--ink);
+    font: 650 .875rem/1.4 var(--app-font);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+
+.app-button:hover {
+    background: var(--accent-soft);
+    border-color: #b8a8d0;
+}
+
+.app-button-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+}
+
+.app-button-primary:hover {
+    border-color: var(--accent-dark);
+    background: var(--accent-dark);
+}
+
+.app-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.app-page {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+}
+
+.app-topbar {
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.app-shell,
+.app-nav {
+    box-sizing: border-box;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+.app-nav {
+    display: flex;
+    min-height: 4.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.5rem;
+    padding-block: .75rem;
+}
+
+.app-nav-current {
+    padding: .35rem .7rem;
+    border-radius: .5rem;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: .875rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.app-nav-current:hover {
+    background: #e7dcf7;
+}
+
+.app-account {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 1rem;
+    margin-inline-start: auto;
+}
+
+.app-account-name {
+    max-width: 13rem;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.app-shell {
+    padding-block: clamp(1.75rem, 4vw, 3.5rem) 3.5rem;
+}
+
+.app-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.app-heading h1 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.06em;
+    text-wrap: balance;
+}
+
+.app-heading p {
+    margin: .65rem 0 0;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.app-date {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .6rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: .625rem;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: .875rem;
+    white-space: nowrap;
+}
+
+.app-date i,
+.app-panel-title i {
+    color: var(--accent);
+}
+
+.app-panel {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: var(--panel-shadow);
+}
+
+.app-panel-title {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    color: var(--ink);
+    font-size: 1.125rem;
+    font-weight: 750;
+    letter-spacing: -.025em;
+}
+
+.app-empty-icon {
+    display: grid;
+    width: 3.25rem;
+    height: 3.25rem;
+    place-items: center;
+    border-radius: .85rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 1.35rem;
+}
+
+.app-status {
+    padding-block: 1.5rem 0;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.app-status button {
+    color: var(--accent);
+}
+
+.app-page select {
+    appearance: none;
+    padding-inline-end: 2rem;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                      linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-size: 5px 5px;
+    background-position: calc(100% - 1rem) 50%, calc(100% - .6875rem) 50%;
+    background-repeat: no-repeat;
+}
+
+#requestForm input:not([type="hidden"], [readonly]),
+#requestForm select,
+.app-filters select {
+    min-height: 2.75rem;
+    border-color: var(--input-border);
+    color: var(--ink);
+    font-size: 1rem;
+}
+
+#requestForm label,
+.app-filters label {
+    color: var(--ink);
+    font-size: .875rem;
+    font-weight: 650;
+}
+
+.request-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.request-map-heading,
+.request-map-actions,
+.request-coordinates {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+.request-map-actions {
+    justify-content: flex-start;
+    gap: .5rem;
+}
+
+.request-coordinates > label {
+    flex: 1 1 5.5rem;
+    min-width: 0;
+}
+
+.request-position {
+    padding: .875rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: #f8f5fc;
+}
+
+.request-coordinates {
+    align-items: flex-end;
+}
+
+.request-coordinates input {
+    display: block;
+    width: 100%;
+    min-height: 2.625rem;
+    margin-top: .35rem;
+    padding: .4rem .55rem;
+    border: 1px solid var(--line);
+    border-radius: .625rem;
+    background: var(--surface);
+    font-variant-numeric: tabular-nums;
+}
+
+#map {
+    z-index: 0;
+    width: 100%;
+    height: clamp(22rem, 52vh, 34rem);
+}
+
+#map.leaflet-touch .leaflet-bar a {
+    width: 2.75rem;
+    height: 2.75rem;
+    line-height: 2.75rem;
+}
+
+.app-ledger thead th {
+    padding: .85rem 1rem;
+    background: #f6f3fa;
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.record-label {
+    display: none;
+}
+
+#toastContainer {
+    inset-inline: 1rem;
+    align-items: flex-end;
+}
+
+#toastContainer > div {
+    width: min(100%, 28rem);
+    min-width: 0;
+    padding-inline-end: 2.75rem;
+    overflow-wrap: anywhere;
+    pointer-events: auto;
+}
+
+@media (max-width: 62rem) {
+    .request-columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 48rem) {
+    .app-account-name { display: none; }
+
+    .app-page .app-button { min-height: 2.75rem; }
+
+    #map { height: clamp(15rem, 48svh, 25rem); }
+
+    .app-page .record-table,
+    .app-page .record-table tbody {
+        display: block;
+    }
+
+    .app-page .record-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .app-page .record-table tr {
+        display: block;
+        padding: .55rem .75rem;
+    }
+
+    .app-page .record-table tr + tr {
+        border-top: 1px solid var(--line);
+    }
+
+    .app-page .record-table td {
+        display: grid;
+        min-width: 0;
+        grid-template-columns: minmax(5rem, 35%) minmax(0, 1fr);
+        align-items: start;
+        gap: .5rem;
+        padding: .5rem 0;
+        border: 0;
+        text-align: start;
+    }
+
+    .app-page .record-table td[colspan] {
+        display: block;
+        text-align: center;
+    }
+
+    .record-label {
+        display: block;
+        color: var(--muted);
+        font-size: .875rem;
+        font-weight: 650;
+        overflow-wrap: anywhere;
+    }
+
+    .record-value {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .record-value :is(a, button) {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 32rem) {
+    .app-nav { column-gap: .625rem; }
+    .app-nav-current { order: 1; }
+
+    .request-map-actions { width: 100%; }
+    .request-map-actions .app-button { flex: 1 1 auto; }
+    .request-coordinates button { flex-basis: 100%; }
+}
 
 /* Utilidades */
 .text-balance {
@@ -54,6 +496,11 @@
 
 /* Focus visible para accesibilidad */
 *:focus-visible {
-    outline: 2px solid #2563eb;
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-in { animation: none; }
+    .app-button { transition: none; }
 }
