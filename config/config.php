@@ -11,8 +11,8 @@ require_once __DIR__.'/environment.php';
 date_default_timezone_set('America/Bogota');
 
 // ---------- Entorno ----------
-define('APP_ENV', 'development'); // development | production
-define('APP_DEBUG', true);
+define('APP_ENV', getenv('APP_ENV') === 'production' ? 'production' : 'development');
+define('APP_DEBUG', APP_ENV === 'development');
 define('APP_BASE_URL', '/ProyectoDesarrollo2/public');
 
 // ---------- Base de datos ----------

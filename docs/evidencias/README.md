@@ -20,8 +20,14 @@ Los resultados del pipeline remoto se consultan en
 [GitHub Actions](https://github.com/edwinbermudez391-dot/DESARROLLO2/actions).
 Los enlaces específicos de run y commit se agregan únicamente después de observarlos.
 
-La evidencia Jira requiere el proyecto real del equipo. `../backlog_jira.json` es un
-backlog preparado; no es una exportación de tickets creados ni un historial de reuniones.
+El [backlog CALI en Jira](https://edwinbermudez391.atlassian.net/jira/software/projects/CALI/boards/3/backlog)
+contiene 17 actividades. La fecha de importación y el alcance de los registros de Scrum
+están en [SCRUM_JIRA.md](../SCRUM_JIRA.md).
+
+## Verificación de la entrega
+
+- [GitHub Actions, ejecución 46904213107](https://github.com/edwinbermudez391-dot/DESARROLLO2/actions/runs/46904213107): ejecución aprobada del commit `b441afc`.
+- [Validación del ZIP en una copia limpia](verificacion-entrega.txt): servidor local, acceso de administración, pruebas unitarias e integración.
 
 ## GitHub Actions aprobado
 

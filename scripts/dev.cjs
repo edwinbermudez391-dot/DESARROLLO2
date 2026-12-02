@@ -12,8 +12,8 @@ const php = join(xampp, 'php', 'php.exe');
 const mysql = join(xampp, 'mysql', 'bin', 'mysql.exe');
 const mysqld = join(xampp, 'mysql', 'bin', 'mysqld.exe');
 const mysqlConfig = join(xampp, 'mysql', 'bin', 'my.ini');
-const database = 'encuestas_cali_local';
-const port = 18080;
+const database = process.env.DB_NAME || 'encuestas_cali_local';
+const port = Number(process.env.APP_DEV_PORT ?? 18080);
 
 function databasePortIsOpen() {
   return new Promise((resolve) => {
@@ -30,6 +30,9 @@ function databasePortIsOpen() {
 
 async function start() {
   const { values: { lan } } = parseArgs({ options: { lan: { type: 'boolean' } } });
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error('APP_DEV_PORT debe ser un puerto entre 1 y 65535.');
+  }
   for (const file of [php, mysql, mysqld, mysqlConfig]) {
     if (!existsSync(file)) throw new Error(`No se encuentra ${file}. Revisa XAMPP_DIR.`);
   }

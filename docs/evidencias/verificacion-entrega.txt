@@ -1,0 +1,13 @@
+Encuestas Cali | Verificacion de la entrega | 2 de diciembre de 2026
+
+Entorno: Windows, XAMPP y Node.js. Copia extraida del ZIP a un directorio temporal.
+Base: MariaDB, nombre temporal. Se aplicaron esquema, datos iniciales y migraciones.
+Arranque: npm run dev con APP_DEV_PORT=18081 y DB_NAME apuntando a la base temporal.
+Resultado HTTP: 200 en la pantalla de inicio de sesion.
+Sesion: autenticacion del perfil administrador y dashboard de la base vacia correctos.
+Pruebas unitarias PHP: 15 aprobadas, 0 fallos.
+Pruebas unitarias JavaScript: 10 aprobadas, 0 fallos.
+Integracion: completada. Los datos temporales se eliminaron al finalizar.
+
+Evidencia remota de la version publicada:
+https://github.com/edwinbermudez391-dot/DESARROLLO2/actions/runs/46904213107

@@ -1,0 +1,154 @@
+"Summary","Work Type","Description","Labels"
+"HU-01 | Acceso con cinco perfiles","Story","Trazabilidad: RF-01
+
+Como usuario autorizado quiero entrar con mi cuenta para ver el panel de mi perfil.
+
+Criterios de aceptación:
+Validar los cinco perfiles y rechazar credenciales incorrectas. Cada cuenta accede únicamente a su vista.
+
+Estado técnico: Implementado.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/tests/role_access.php","entrega-1"
+"HU-02 | Radicar solicitudes en ventanilla","Story","Trazabilidad: RF-02; RNF-03
+
+Como operador de ventanilla quiero registrar los datos de la solicitud para generar un radicado válido.
+
+Criterios de aceptación:
+Guardar nombres, apellidos, celular, dirección, sede y sector. Rechazar un barrio de otra comuna y asignar un consecutivo único.
+
+Estado técnico: Implementado.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/tests/integration.php","entrega-1"
+"HU-03 | Georreferenciar una solicitud","Story","Trazabilidad: RF-03
+
+Como operador de ventanilla quiero ubicar el domicilio en el mapa para que el encuestador pueda localizarlo.
+
+Criterios de aceptación:
+Seleccionar un punto o usar el GPS. Guardar latitud y longitud juntas y rechazar un par incompleto.
+
+Estado técnico: Implementado.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/tests/integration.php","entrega-1"
+"HU-04 | Consultar la bitácora diaria","Story","Trazabilidad: RF-04
+
+Como enrutador quiero ver las solicitudes del día de los puntos de atención para preparar las cargas.
+
+Criterios de aceptación:
+Mostrar las radicaciones del día en hora de Bogotá. Permitir filtros por comuna y estado.
+
+Estado técnico: Implementado.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/tests/unit_api_client.mjs","entrega-1"
+"HU-05 | Mostrar los ocho puntos de atención","Story","Trazabilidad: RF-05
+
+Como operador de ventanilla quiero ubicar los puntos de atención para orientar la gestión de solicitudes.
+
+Criterios de aceptación:
+Mostrar puntos fijos en las comunas 1, 6, 7, 13, 14, 17, 20 y 21. Distinguir la oficina principal en la 17 e indicar si el marcador es una referencia.
+
+Estado técnico: Implementado con referencias territoriales. La verificación de direcciones se lleva en TA-01.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/SEEDERS_ENTREGA_1.sql","entrega-2"
+"HU-06 | Generar una hoja de ruta","Story","Trazabilidad: RF-06; RNF-03
+
+Como enrutador quiero agrupar solicitudes en una hoja para asignar trabajo a un encuestador.
+
+Criterios de aceptación:
+Generar cada hoja con exactamente 20 solicitudes diferentes, georreferenciadas y disponibles. Guardar encuestador, sede, fecha y orden. Impedir la doble asignación.
+
+Estado técnico: Implementado.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/tests/integration.php","entrega-2"
+"HU-07 | Registrar la entrega de una hoja","Story","Trazabilidad: RF-07
+
+Como operador de ventanilla quiero registrar la entrega para dejar constancia de quién y cuándo entregó la hoja.
+
+Criterios de aceptación:
+Registrar la entrega una sola vez, por la mañana y desde la sede acordada. Guardar el usuario y la hora.
+
+Estado técnico: Implementado para la mañana de la fecha programada. TA-02 recoge la interpretación del día siguiente.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/app/Models/OperationModel.php","entrega-2"
+"HU-08 | Consultar la hoja de ruta asignada","Story","Trazabilidad: RF-07; RNF-01
+
+Como encuestador quiero ver mi hoja de ruta y descargarla para organizar las visitas.
+
+Criterios de aceptación:
+Mostrar solo las hojas del encuestador autenticado. Incluir el orden, la ubicación y los datos de control de las visitas.
+
+Estado técnico: Implementado.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/tests/integration.php","entrega-2"
+"HU-09 | Descargar informes en PDF","Story","Trazabilidad: RF-08
+
+Como administrador quiero descargar un informe de gestión en PDF para consultar los resultados de la operación.
+
+Criterios de aceptación:
+Descargar el informe desde Administración. Verificar el PDF y que la exportación respete los permisos del perfil.
+
+Estado técnico: Implementado.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/tests/api_access.php","entrega-2"
+"HU-10 | Consultar indicadores de operación","Story","Trazabilidad: RF-09
+
+Como administrador quiero revisar indicadores de solicitudes y rutas para detectar vencimientos y cargas pendientes.
+
+Criterios de aceptación:
+Mostrar totales, radicaciones del día, vencimientos y distribuciones por estado y sede con datos persistidos.
+
+Estado técnico: Implementado.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/tests/integration.php","entrega-2"
+"HU-11 | Validar el catálogo territorial","Story","Trazabilidad: RF-02; RNF-03
+
+Como operador quiero elegir barrios del catálogo de Cali para registrar la ubicación de manera consistente.
+
+Criterios de aceptación:
+Validar la pertenencia del barrio a la comuna y permitir especificar la vereda para un corregimiento.
+
+Estado técnico: Implementado. El catálogo contiene 22 comunas, 15 corregimientos y 340 barrios o sectores.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/tests/unit_backend.php","entrega-1"
+"HU-12 | Verificar cambios con integración continua","Story","Trazabilidad: RNF-04
+
+Como equipo quiero ejecutar verificaciones repetibles para detectar regresiones antes de entregar.
+
+Criterios de aceptación:
+El pipeline levanta Docker y ejecuta comprobaciones PHP, de roles, API, integración, frontend y respuesta HTTP. Conserva el resultado de la ejecución.
+
+Estado técnico: Ejecución aprobada para el commit publicado de Encuestas Cali.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/actions/runs/46904213107","entrega-2"
+"HU-13 | Proteger vistas y operaciones por rol","Story","Trazabilidad: RNF-01
+
+Como responsable del sistema quiero restringir los recursos al perfil autorizado para proteger los registros.
+
+Criterios de aceptación:
+Rechazar el acceso sin sesión y las operaciones fuera del rol. Restringir al encuestador a sus propias hojas.
+
+Estado técnico: Implementado.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/tests/api_access.php","entrega-2"
+"HU-14 | Usar la interfaz en PC y teléfono","Story","Trazabilidad: RNF-02
+
+Como usuario quiero completar las tareas desde PC o teléfono sin perder los campos y acciones principales.
+
+Criterios de aceptación:
+Ajustar acceso, formulario, mapa y tablas al tamaño de pantalla. Mantener disponibles los datos y acciones de rutas y bitácora.
+
+Estado técnico: Verificado en navegador con anchos de 320 a 1440 píxeles.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/public/assets/css/style.css","entrega-2"
+"HU-15 | Publicar una demo accesible por HTTPS","Story","Trazabilidad: RNF-05
+
+Como evaluador quiero abrir el sistema con una URL estable para revisar sus funciones sin depender del computador del equipo.
+
+Criterios de aceptación:
+Abrir el sistema por HTTPS y autenticar los cinco perfiles de demostración en una base separada que contenga solo datos de prueba.
+
+Estado técnico: Desplegado en alwaysdata. Los cinco accesos fueron verificados.
+Evidencia: https://encuestacali.alwaysdata.net/","entrega-2"
+"TA-01 | Confirmar las ubicaciones de las sedes","Task","Trazabilidad: RF-05; HU-05
+
+Validar con el docente o la fuente autorizada si se requieren direcciones exactas para el caso.
+
+Criterios de aceptación:
+Registrar la decisión y, cuando corresponda, configurar la dirección, coordenadas y fuente de cada sede.
+
+Estado técnico: Pendiente de validación.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/app/Models/OperationModel.php","entrega-2"
+"TA-02 | Confirmar la regla de la mañana siguiente","Task","Trazabilidad: RF-07; HU-07
+
+Confirmar si la entrega debe hacerse exactamente al día siguiente de crear la hoja.
+
+Criterios de aceptación:
+Registrar la interpretación. Si la regla es estricta, añadir una prueba que rechace fechas posteriores y ajustar la aplicación.
+
+Estado técnico: Pendiente de validación.
+Evidencia: https://github.com/edwinbermudez391-dot/DESARROLLO2/blob/b441afcea5b553906882fbcda2f998a00e9c9030/app/Models/OperationModel.php","entrega-2"

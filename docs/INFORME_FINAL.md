@@ -2,7 +2,9 @@
 
 **Proyecto:** Desarrollo de Software II — Encuestas Cali.
 **Repositorio:** https://github.com/edwinbermudez391-dot/DESARROLLO2
-**Fecha de verificación:** 16 de noviembre de 2026.
+**Fecha de cierre de la entrega:** 2 de diciembre de 2026.
+
+**Aplicación desplegada:** [Encuestas Cali en alwaysdata](https://encuestacali.alwaysdata.net/).
 
 ## Problema y alcance
 
@@ -81,6 +83,9 @@ propias, HTTPS y configuración del entorno; no se expuso una instancia con dato
 
 ## Metodología Scrum: trabajo comprobable y propuesta de seguimiento
 
+La [reconstrucción de Scrum y la preparación de Jira](SCRUM_JIRA.md) reúnen
+la evidencia técnica, los criterios de aceptación y el CSV para importar las historias.
+
 El backlog funcional está preparado en `backlog_jira.json`. La planificación de entregas
 se organiza en base (puntos 1–4), operación (5–7) e indicadores/evidencia (8–9). Los criterios
 de aceptación y definición de terminado exigen pruebas, revisión de interfaz y documentación.
@@ -115,9 +120,10 @@ ventana de entrega con reloj de prueba, dashboard y PDF. La integración utiliza
 separada de la aplicación y elimina únicamente esa base al finalizar.
 
 Para la sustentación se incluyen código fuente, instalación, informe, catálogo de fuentes,
-pruebas y evidencia de Docker/Git/CI. Jira requiere acceso al proyecto del equipo; no se
-simula su actividad. La aplicación está disponible por URL local y no se ha contratado ni
-publicado hosting externo.
+pruebas y evidencia de Docker, GitHub Actions y Jira. El tablero CALI es privado y requiere
+acceso para sus evaluadores. La demo está publicada en alwaysdata con cuentas de prueba y un
+catálogo territorial en una base independiente. La evidencia de la copia limpia
+está en [la verificación del paquete](evidencias/verificacion-entrega.txt).
 
 ## Publicación del código
 
